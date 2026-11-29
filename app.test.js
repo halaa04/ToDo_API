@@ -53,3 +53,14 @@ test('DELETE /tasks/:id deletes a task', async () => {
   const again = await request(app).delete(`/tasks/${id}`);
   expect(again.statusCode).toBe(404);
 });
+
+test('POST /tasks without a JSON body returns 400', async () => {
+  const res = await request(app).post('/tasks');
+  expect(res.statusCode).toBe(400);
+});
+
+test('PUT /tasks/:id without a JSON body does not crash', async () => {
+  const created = await request(app).post('/tasks').send({ title: 'x' });
+  const res = await request(app).put(`/tasks/${created.body.id}`);
+  expect(res.statusCode).toBe(200);
+});
