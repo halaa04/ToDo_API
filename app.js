@@ -16,7 +16,7 @@ app.get('/tasks', (req, res) => res.json(tasks)); // no tasks so far --> []
 
 // Post Method => (add task)
 app.post('/tasks', (req, res) => {
-    const { title } = req.body;
+   const { title } = req.body || {};
     if (!title) return res.status(400).json({ error: 'title is required' });
     const task = { id: nextId++, title, done: false };
     tasks.push(task);
@@ -27,8 +27,9 @@ app.post('/tasks', (req, res) => {
     app.put('/tasks/:id', (req,res) => {
     const task = tasks.find( t => t.id === Number(req.params.id));
     if (!task) return res.status(404).json({ error: 'task not found' });
-    if (req.body.title !== undefined) task.title = req.body.title;
-    if (req.body.done !== undefined) task.done = req.body.done;
+    const body = req.body || {};
+    if (body.title !== undefined) task.title = body.title;
+    if (body.done !== undefined) task.done = body.done;
     res.json(task);
     });
 
